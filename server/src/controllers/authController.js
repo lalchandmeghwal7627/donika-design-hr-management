@@ -4,11 +4,14 @@ import { hashToken, signAccessToken, signRefreshToken, verifyRefreshToken } from
 
 const cookieOptions = () => ({
   httpOnly: true,
-  secure: process.env.COOKIE_SECURE === "true",
-  sameSite: "strict",
-  path: "/api/auth",
+  secure:true,
+  sameSite: "none",
+  path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000
 });
+
+
+
 const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email, role: user.role });
 const issueSession = async (user, res) => {
   const refreshToken = signRefreshToken(user);
